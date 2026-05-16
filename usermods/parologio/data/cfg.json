@@ -1,0 +1,63 @@
+{
+  "rev": [1, 0],
+  "id": {
+    "mdns": "parologio",
+    "name": "Parologio",
+    "inv": "Light"
+  },
+  "nw": {
+    "ins": [
+      {
+        "ssid": "IL_TUO_WIFI",
+        "pskl": 0
+      }
+    ]
+  },
+  "hw": {
+    "led": {
+      "total": 114,
+      "maxp": 800,
+      "ledma": 55,
+      "cst": false,
+      "ins": [
+        {
+          "en": true,
+          "nm": "Strip",
+          "type": 22,
+          "pin": [16],
+          "len": 114,
+          "ref": false,
+          "rev": false,
+          "rgbwm": 0
+        }
+      ]
+    },
+    "com": [
+      {
+        "type": 1,
+        "pin": [21, 22],
+        "pull": false,
+        "freq": 400
+      }
+    ],
+    "rly": {
+      "pin": 19,
+      "inv": false
+    }
+  },
+  "alexa": {
+    "en": true,
+    "name": "Parologio"
+  },
+  "if": {
+    "live": {
+      "en": true,
+      "port": 19446,
+      "mc": false
+    },
+    "nodes": {
+      "list": true,
+      "bcast": true
+    }
+  }
+}

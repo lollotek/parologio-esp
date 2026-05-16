@@ -1,0 +1,6 @@
+{
+  "name": "parologio",
+  "build": {
+    "libArchive": false
+  }
+}

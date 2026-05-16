@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parologio Control</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #222; color: white; }
+        .btn { padding: 20px; font-size: 1.2rem; cursor: pointer; border-radius: 10px; border: none; background: #e67e22; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Parologio 0.15.3</h1>
+    <p>Stato Sfondo: <span id="status">...</span></p>
+    <button class="btn" onclick="toggleBack()">Inverti Sfondo</button>
+
+    <script>
+        let currentStatus = false;
+
+        // Legge lo stato attuale all'avvio
+        async function getStatus() {
+            const res = await fetch('/json/state');
+            const data = await res.json();
+            currentStatus = data.parologio.displayBack;
+            document.getElementById('status').innerText = currentStatus ? "ATTIVO" : "SPENTO";
+        }
+
+        // Invia il nuovo stato al server
+        async function toggleBack() {
+            currentStatus = !currentStatus;
+            const command = { "parologio": { "displayBack": currentStatus } };
+            
+            await fetch('/json/state', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(command)
+            });
+            getStatus();
+        }
+
+        getStatus();
+    </script>
+</body>
+</html>
