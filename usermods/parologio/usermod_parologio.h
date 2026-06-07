@@ -293,7 +293,7 @@ class ParologioUsermod : public Usermod {
       JsonObject usermod = root["parologio"];
       if (!usermod.isNull() && usermod.containsKey("enableSecondary")) {
         enableSecondary = usermod["enableSecondary"];
-        serializeConfig(); // Salva nel file cfg.json su LittleFS
+        serializeConfigToFS(); // Salva nel file cfg.json su LittleFS
       }
     }
 
